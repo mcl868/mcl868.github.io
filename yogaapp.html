@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yoga på 5 minutter</title>
+<title>Yoga-program</title>
 <style>
 :root{--bg:#f6f3ee;--card:#fff;--tx:#23302a;--mut:#6b776f;--ac:#3f7d6b;--ln:#e3ded4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151b18;--card:#1e2723;--tx:#e8eee9;--mut:#9aa79f;--ac:#6fc4a8;--ln:#2b3731;color-scheme:dark}}
@@ -34,12 +34,13 @@ button.go{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weigh
 .tabs{display:flex;gap:8px;margin-bottom:12px;grid-column:1/-1}
 .tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
 #disc{grid-column:1/-1}#disc h2{margin-top:0}#disc ul{padding-left:20px;margin:8px 0}#disc li{margin:6px 0}
+#seg{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 12px;cursor:pointer;flex:1;min-width:0}#seg.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}#seg option{background:var(--card);color:var(--tx)}.tabs button{flex:1}
 </style></head>
-<body><div class="gate" id="gate"><h1>Yoga på 5 minutter</h1><p class="sub">Skriv adgangskoden for at fortsætte</p><input id="pw" type="password" placeholder="Adgangskode" autocomplete="current-password"><button class="go" id="ok" style="width:100%">Åbn</button><div class="err" id="er"></div></div>
+<body><div class="gate" id="gate"><h1>Yoga-program</h1><p class="sub">Skriv adgangskoden for at fortsætte</p><input id="pw" type="password" placeholder="Adgangskode" autocomplete="current-password"><button class="go" id="ok" style="width:100%">Åbn</button><div class="err" id="er"></div></div>
 <main hidden>
-<h1>Yoga på 5 minutter</h1>
-<p class="sub">6 enkle stillinger · 45 sekunder hver · følg animationens rytme</p>
-<div class="tabs"><button class="on" id="t1">Program</button><button id="t2">Ansvarsfraskrivelse</button></div>
+<h1>Yoga-program</h1>
+<p class="sub" id="sb"></p>
+<div class="tabs"><select id="seg" class="on" aria-label="Program – vælg varighed"></select><button id="t2">Ansvarsfraskrivelse</button></div>
 <div class="card pc">
 <svg viewBox="0 0 200 190" aria-label="Animeret yogastilling">
 <line x1="10" y1="173" x2="190" y2="173" stroke="var(--ln)" stroke-width="3" stroke-linecap="round"/>
@@ -89,18 +90,42 @@ A:[140,86,125,98,97,112,70,98,125,134,125,168,128,134,128,168,70,168,42,168,73,1
 B:[138,126,125,104,97,80,70,100,125,134,125,168,128,134,128,168,70,168,42,168,73,168,45,168]},
 {n:"Barnets stilling",s:"Balasana",t:"Sid på hælene, stræk armene frem og hvil panden mod gulvet. Ånd dybt ind i ryggen.",
 A:[126,152,112,140,86,142,62,150,138,158,168,168,140,160,172,168,100,168,44,168,104,168,48,168],
-B:[127,150,112,136,88,134,62,148,138,158,168,168,140,160,172,168,100,168,44,168,104,168,48,168]}
+B:[127,150,112,136,88,134,62,148,138,158,168,168,140,160,172,168,100,168,44,168,104,168,48,168]},
+{n:"Foroverbøjning stående",s:"Uttanasana",t:"Bøj fremad fra hofterne, og lad hovedet hænge tungt. Bøj knæene, hvis det strammer bagtil.",
+A:[114,158,110,140,102,120,92,98,120,154,122,170,124,152,126,170,94,134,94,170,97,134,97,170],
+B:[110,162,108,146,100,122,92,98,116,160,118,170,120,158,122,170,94,134,94,170,97,134,97,170]},
+{n:"Udfaldsstilling",s:"Anjaneyasana",t:"Forreste knæ over anklen, bageste knæ i gulvet. Løft armene, når du ånder ind. Skift side efter halvdelen af tiden.",
+A:[92,58,92,76,92,103,92,130,100,106,92,128,102,108,94,130,128,132,128,170,58,165,28,168],
+B:[92,58,92,76,92,103,92,130,104,56,108,30,106,58,110,32,128,132,128,170,58,165,28,168]},
+{n:"Planke",s:"Phalakasana",t:"Hænder under skuldrene og kroppen i en lige linje. Spænd mave og baller, og ånd roligt.",
+A:[142,100,128,112,95,130,62,148,128,140,128,168,130,141,130,168,42,158,22,168,44,159,24,168],
+B:[142,106,128,118,95,134,62,152,112,146,128,168,114,147,130,168,42,160,22,168,44,161,24,168]},
+{n:"Kobra",s:"Bhujangasana",t:"Ligg på maven med hænderne under skuldrene. Løft brystet let, hold albuerne ind mod kroppen, og slap skuldrene væk fra ørerne.",
+A:[128,158,112,158,98,164,85,166,110,166,118,168,112,167,120,168,58,168,30,168,60,168,32,168],
+B:[126,106,116,124,102,146,85,166,112,150,118,168,114,152,121,168,58,168,30,168,60,168,32,168]},
+{n:"Siddende fremadbøjning",s:"Paschimottanasana",t:"Sid med strakte ben. Forlæng ryggen, når du ånder ind, og fold dig frem fra hofterne, når du ånder ud.",
+A:[70,98,70,118,70,142,70,166,78,96,80,72,80,98,82,74,110,168,150,168,112,168,152,168],
+B:[121,142,108,146,90,154,70,166,130,156,148,166,132,158,150,167,110,168,150,168,112,168,152,168]},
+{n:"Bro",s:"Setu Bandhasana",t:"Ligg på ryggen med bøjede knæ og fødderne i gulvet. Løft hofterne, mens du presser fødderne ned.",
+A:[42,160,62,166,88,160,114,152,85,168,114,168,87,168,116,168,146,150,148,170,149,152,151,170],
+B:[42,160,62,166,88,142,114,126,85,168,114,168,87,168,116,168,146,136,148,170,149,138,151,170]},
+{n:"Knæ til bryst",s:"Apanasana",t:"Ligg på ryggen og træk knæene ind mod brystet. Giv dem et blidt kram, og slap af i lænden.",
+A:[40,160,56,166,85,167,112,168,85,167,108,168,87,168,110,169,140,168,168,168,142,168,170,168],
+B:[40,160,56,166,85,167,112,166,100,150,128,138,102,152,130,140,130,132,150,148,132,134,152,150]},
+{n:"Afslapning",s:"Savasana",t:"Ligg fladt på ryggen med armene let ud til siden. Luk øjnene, og lad kroppen slippe helt.",
+A:[40,160,56,166,85,167,112,168,80,169,106,171,82,170,108,172,140,168,168,166,142,168,170,166],
+B:[40,160,56,164,85,165,112,168,80,169,106,171,82,170,108,172,140,168,168,166,142,168,170,166]}
 ];
-const D=45,$=id=>document.getElementById(id);
+let D=50,seq=[0,1,2,3,4,5];const $=id=>document.getElementById(id);
 let i=0,left=D,run=false,t0=performance.now();
 const dots=$("dots");
-P.forEach((p,j)=>{const d=document.createElement("i");d.onclick=()=>show(j);dots.appendChild(d)});
+function build(){dots.innerHTML="";seq.forEach((_,j)=>{const d=document.createElement("i");d.onclick=()=>show(j);dots.appendChild(d)})}
 function pts(c,a){return a.map(k=>c[2*k]+","+c[2*k+1]).join(" ")}
-function show(j){i=Math.max(0,Math.min(P.length-1,j));left=D;t0=performance.now();$("dn").textContent="";
- const p=P[i];$("nm").textContent=(i+1)+". "+p.n;$("sk").textContent=p.s;$("tx").textContent=p.t;tick();
+function show(j){i=Math.max(0,Math.min(seq.length-1,j));left=D;t0=performance.now();$("dn").textContent="";
+ const p=P[seq[i]];$("nm").textContent=(i+1)+"/"+seq.length+" · "+p.n;$("sk").textContent=p.s;$("tx").textContent=p.t;tick();
  [...dots.children].forEach((d,k)=>{d.className=(k<i?"on ":"")+(k==i?"cur":"")})}
 function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=m+":"+String(s).padStart(2,"0")}
-function frame(now){const p=P[i],ph=((now-t0)/4000)%1,t=.5-.5*Math.cos(ph*2*Math.PI);
+function frame(now){const p=P[seq[i]],ph=((now-t0)/4000)%1,t=.5-.5*Math.cos(ph*2*Math.PI);
  const c=p.A.map((v,j)=>v+(p.B[j]-v)*t),l=p.l||["Ånd ind","Ånd ud"];
  $("br").textContent=ph<.5?l[0]:l[1];
  $("hd").setAttribute("cx",c[0]);$("hd").setAttribute("cy",c[1]);
@@ -108,12 +133,16 @@ function frame(now){const p=P[i],ph=((now-t0)/4000)%1,t=.5-.5*Math.cos(ph*2*Math
  $("a1").setAttribute("points",pts(c,[1,4,5]));$("a2").setAttribute("points",pts(c,[1,6,7]));
  $("l1").setAttribute("points",pts(c,[3,8,9]));$("l2").setAttribute("points",pts(c,[3,10,11]));
  requestAnimationFrame(frame)}
-setInterval(()=>{if(!run)return;left--;if(left<=0){if(i<P.length-1){show(i+1)}else{run=false;left=0;$("go").textContent="Start forfra";$("dn").textContent="Godt gået! Tag et par dybe åndedrag.";}}tick()},1000);
-$("go").onclick=()=>{if(left==0&&i==P.length-1){show(0)}run=!run;$("go").textContent=run?"Pause":"Fortsæt";$("dn").textContent=""};
+setInterval(()=>{if(!run)return;left--;if(left<=0){if(i<seq.length-1){show(i+1)}else{run=false;left=0;$("go").textContent="Start forfra";$("dn").textContent="Godt gået! Tag et par dybe åndedrag.";}}tick()},1000);
+$("go").onclick=()=>{if(left==0&&i==seq.length-1){show(0)}run=!run;$("go").textContent=run?"Pause":"Fortsæt";$("dn").textContent=""};
 $("pv").onclick=()=>show(i-1);$("nx").onclick=()=>show(i+1);
-show(0);$("go").textContent="Start";requestAnimationFrame(frame);
-function tab(n){$("disc").hidden=n!=2;document.querySelectorAll(".pc").forEach(e=>e.hidden=n==2);$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
-$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+const DUR=[[5,[0,1,2,3,4,5]],[20,[4,0,6,1,8,9,5,7,2,3,10,11,12,13]],[30,[4,0,6,1,8,9,5,1,7,2,3,0,6,10,11,12,5,13]],[60,[4,5,4,0,6,1,8,9,5,1,7,2,3,6,1,8,9,5,7,2,3,10,11,12,5,13]]];
+const fm=x=>x<60?x+" sek.":Math.floor(x/60)+" min"+(x%60?" "+x%60+" sek.":"");
+DUR.forEach(([m],k)=>{const o=document.createElement("option");o.value=k;o.textContent="Program: "+(m==60?"1 time":m+" minutter");$("seg").appendChild(o)});
+$("seg").onchange=()=>{const [m,q]=DUR[+$("seg").value];seq=q;D=Math.max(5,Math.round(m*60/q.length/5)*5);run=false;$("go").textContent="Start";$("sb").textContent=q.length+" stillinger · ca. "+fm(D)+" pr. stilling · følg animationens rytme";build();show(0);tab(1)};
+$("seg").onchange();requestAnimationFrame(frame);
+function tab(n){$("disc").hidden=n!=2;document.querySelectorAll(".pc").forEach(e=>e.hidden=n==2);$("seg").className=n==1?"on":"";$("t2").className=n==2?"on":""}
+$("seg").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
 const H="aedca9ce4ee51df4942740ca9efc6042141389d7ec07b8650a1b75af06d215a1";
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function unlock(){$("gate").hidden=true;document.querySelector("main").hidden=false}
