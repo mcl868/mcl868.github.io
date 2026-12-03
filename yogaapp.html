@@ -18,7 +18,7 @@ h2{margin:6px 0 0;font-size:1.25rem}
 .sk{color:var(--mut);font-style:italic;font-size:.9rem}
 p.t{margin:8px 0 0}
 .bar{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}
-.time{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:600}
+.time{font-size:2.6rem;font-variant-numeric:tabular-nums;font-weight:600}
 button{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 16px;cursor:pointer}
 button.go{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600;min-width:100px}
 .dots{display:flex;gap:6px;margin-top:14px}
@@ -27,35 +27,33 @@ button.go{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weigh
 .dots i.cur{outline:2px solid var(--ac);outline-offset:2px}
 .done{text-align:center;color:var(--ac);font-weight:600;margin-top:10px;min-height:1.5em}
 @media (min-width:900px){main{max-width:1200px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:32px;font-size:20px;align-items:center}h1,.sub{grid-column:1/-1}h1{font-size:2.2rem}.card+.card{margin-top:0!important}h2{font-size:1.9rem}.time{font-size:3.4rem}.sk{font-size:1.1rem}}
-.gate{max-width:360px;margin:20vh auto 0;padding:16px;text-align:center}
-.gate input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);width:100%;box-sizing:border-box;margin:10px 0}
-.err{color:#c0392b;min-height:1.5em;margin-top:8px}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:8px;margin-bottom:12px;grid-column:1/-1}
 .tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
 #disc{grid-column:1/-1}#disc h2{margin-top:0}#disc ul{padding-left:20px;margin:8px 0}#disc li{margin:6px 0}
-#seg{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 12px;cursor:pointer;flex:1;min-width:0}#seg.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}#seg option{background:var(--card);color:var(--tx)}.tabs button{flex:1}
+#seg{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 12px;cursor:pointer;flex:1;min-width:0}#seg.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}#seg option{background:var(--card);color:var(--tx)}.tabs{flex-wrap:wrap}.tabs button,#seg{flex:1 1 30%;font-size:.85rem;padding:10px 6px}
+#rp{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);margin-bottom:10px}
+.pgb{height:8px;border-radius:4px;background:var(--ln);margin-top:10px;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:var(--ac);transition:width 1s linear}
+.gate{max-width:360px;margin:20vh auto 0;padding:16px;text-align:center}
+.gate input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);width:100%;box-sizing:border-box;margin:10px 0}
+.err{color:#c0392b;min-height:1.5em;margin-top:8px}
 </style></head>
-<body><div class="gate" id="gate"><h1>Yoga-program</h1><p class="sub">Skriv adgangskoden for at fortsætte</p><input id="pw" type="password" placeholder="Adgangskode" autocomplete="current-password"><button class="go" id="ok" style="width:100%">Åbn</button><div class="err" id="er"></div></div>
+<body><div class="gate" id="gate"><h1>Yoga-program</h1><p class="sub">Skriv adgangskoden for at fortsætte</p><input id="pw" type="password" placeholder="Adgangskode" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password"><button class="go" id="ok" style="width:100%">Åbn</button><div class="err" id="er"></div></div>
 <main hidden>
 <h1>Yoga-program</h1>
 <p class="sub" id="sb"></p>
-<div class="tabs"><select id="seg" class="on" aria-label="Program – vælg varighed"></select><button id="t2">Ansvarsfraskrivelse</button></div>
+<div class="tabs"><select id="seg" class="on" aria-label="Program – vælg varighed"></select><button id="t3">Fem Tibetanere</button><button id="t2">Ansvarsfraskrivelse</button></div>
 <div class="card pc">
-<svg viewBox="0 0 200 190" aria-label="Animeret yogastilling">
-<line x1="10" y1="173" x2="190" y2="173" stroke="var(--ln)" stroke-width="3" stroke-linecap="round"/>
-<g fill="none" stroke="var(--ac)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<polyline id="l2" opacity=".45"/><polyline id="a2" opacity=".45"/>
-<path id="sp"/><polyline id="l1"/><polyline id="a1"/>
-<circle id="hd" r="10" fill="var(--card)"/>
-</g></svg>
+<svg id="sv" viewBox="0 0 200 200" aria-label="Animeret yogastilling, kan drejes"><ellipse cx="100" cy="178" rx="64" ry="8" fill="var(--ln)"/><g id="rg"></g><g id="fg"></g></svg>
 <div class="breath" id="br"></div>
 </div>
 <div class="card pc" style="margin-top:12px">
+<select id="rp" hidden aria-label="Antal gentagelser"></select>
 <h2 id="nm"></h2><div class="sk" id="sk"></div>
 <p class="t" id="tx"></p>
 <div class="bar"><button id="pv" aria-label="Forrige">‹</button><div class="time" id="tm"></div><button id="nx" aria-label="Næste">›</button></div>
-<div class="bar"><button class="go" id="go" style="flex:1">Start</button></div>
+<div class="pgb"><i id="pg"></i></div><div class="sk" id="nt" style="text-align:center;margin-top:6px"></div>
+<div class="bar"><button class="go" id="go" style="flex:1">Start</button><button id="sd" aria-label="Lyd til eller fra">🔔</button><button id="rt" aria-label="Drej figuren automatisk">🔄</button></div>
 <div class="dots" id="dots"></div>
 <div class="done" id="dn"></div>
 </div>
@@ -114,7 +112,22 @@ A:[40,160,56,166,85,167,112,168,85,167,108,168,87,168,110,169,140,168,168,168,14
 B:[40,160,56,166,85,167,112,166,100,150,128,138,102,152,130,140,130,132,150,148,132,134,152,150]},
 {n:"Afslapning",s:"Savasana",t:"Ligg fladt på ryggen med armene let ud til siden. Luk øjnene, og lad kroppen slippe helt.",
 A:[40,160,56,166,85,167,112,168,80,169,106,171,82,170,108,172,140,168,168,166,142,168,170,166],
-B:[40,160,56,164,85,165,112,168,80,169,106,171,82,170,108,172,140,168,168,166,142,168,170,166]}
+B:[40,160,56,164,85,165,112,168,80,169,106,171,82,170,108,172,140,168,168,166,142,168,170,166]},
+{n:"1. Rotation",s:"Fem Tibetanere",t:"Stå med armene ud til siderne i skulderhøjde. Drej rundt med uret i roligt tempo. Start med få omdrejninger, og stop, hvis du bliver svimmel.",l:["Drej med uret","Fortsæt roligt"],
+A:[100,44,100,62,100,84,100,104,66,62,32,62,134,62,168,62,94,138,94,170,106,138,106,170],
+B:[100,44,100,62,100,84,100,104,92,62,84,62,108,62,116,62,94,138,94,170,106,138,106,170]},
+{n:"2. Benløft",s:"Fem Tibetanere",t:"Ligg på ryggen. Løft hovedet med hagen mod brystet, og løft de strakte ben mod loftet. Sænk langsomt. Bøj knæene, hvis det er svært.",l:["Ånd ind · løft","Ånd ud · sænk"],
+A:[40,160,56,166,85,167,112,168,80,169,106,171,82,170,108,172,140,168,168,168,142,168,170,168],
+B:[44,150,58,162,85,167,112,168,80,169,106,171,82,170,108,172,114,138,106,108,116,138,108,108]},
+{n:"3. Knælende rygbøjning",s:"Fem Tibetanere",t:"Knæl med hofterne over knæene og hænderne på bagsiden af lårene. Hagen mod brystet, og læn dig så forsigtigt tilbage med åbent bryst.",l:["Ånd ind · læn tilbage","Ånd ud · kom frem"],
+A:[104,50,100,70,100,98,100,124,98,100,100,126,102,100,103,127,100,168,62,168,103,168,65,168],
+B:[70,66,84,76,96,96,100,124,98,100,100,126,102,100,103,127,100,168,62,168,103,168,65,168]},
+{n:"4. Bordet",s:"Fem Tibetanere",t:"Sid med strakte ben og hænderne ved siden af hofterne. Hagen mod brystet, og løft hofterne til kroppen danner et bord. Hovedet falder let tilbage. Sænk igen.",l:["Ånd ind · løft","Ånd ud · sænk"],
+A:[82,96,80,116,80,142,80,166,72,142,66,168,75,144,69,170,115,168,150,168,117,168,152,168],
+B:[54,128,70,118,90,119,110,120,70,144,70,170,73,144,73,170,150,125,150,170,153,125,153,170]},
+{n:"5. Hunden",s:"Fem Tibetanere",t:"Fra opadvendt hund med hofterne mod gulvet og åbent bryst skyder du hofterne op og tilbage i nedadvendt hund. Skift jævnt mellem de to.",l:["Ånd ind · opad","Ånd ud · hofterne op"],
+A:[34,98,42,118,70,138,100,152,41,144,40,170,43,146,44,170,125,162,150,168,127,163,153,168],
+B:[50,136,62,118,80,98,95,78,51,144,40,170,53,146,44,170,122,124,150,170,124,126,154,170]}
 ];
 let D=50,seq=[0,1,2,3,4,5];const $=id=>document.getElementById(id);
 let i=0,left=D,run=false,t0=performance.now();
@@ -124,29 +137,60 @@ function pts(c,a){return a.map(k=>c[2*k]+","+c[2*k+1]).join(" ")}
 function show(j){i=Math.max(0,Math.min(seq.length-1,j));left=D;t0=performance.now();$("dn").textContent="";
  const p=P[seq[i]];$("nm").textContent=(i+1)+"/"+seq.length+" · "+p.n;$("sk").textContent=p.s;$("tx").textContent=p.t;tick();
  [...dots.children].forEach((d,k)=>{d.className=(k<i?"on ":"")+(k==i?"cur":"")})}
-function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=m+":"+String(s).padStart(2,"0")}
-function frame(now){const p=P[seq[i]],ph=((now-t0)/4000)%1,t=.5-.5*Math.cos(ph*2*Math.PI);
- const c=p.A.map((v,j)=>v+(p.B[j]-v)*t),l=p.l||["Ånd ind","Ånd ud"];
+var snd=true,AC=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function beep(f,at,d){if(!snd)return;try{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05)}catch(e){}}
+function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=m+":"+String(s).padStart(2,"0");$("pg").style.width=(D>0?(D-left)/D*100:0)+"%";$("nt").textContent=i<seq.length-1?"Næste: "+P[seq[i+1]].n:"Sidste stilling";if(mode==3)$("sk").textContent="Fem Tibetanere · gentagelse "+Math.min(reps,Math.floor((D-left)/4)+1)+" af "+reps}
+const NS="http://www.w3.org/2000/svg",FG=$("fg"),RG=$("rg"),FV=[2,3,14];
+function mkl(w){const g=document.createElementNS(NS,"g"),o=document.createElementNS(NS,"polyline"),m=document.createElementNS(NS,"polyline");[o,m].forEach(e=>{e.setAttribute("fill","none");e.setAttribute("stroke-linecap","round");e.setAttribute("stroke-linejoin","round")});o.setAttribute("stroke-width",w+3);o.style.stroke="var(--card)";m.setAttribute("stroke-width",w);m.style.stroke="var(--ac)";g.appendChild(o);g.appendChild(m);return{g:g,o:o,m:m,z:0}}
+const PT={t:mkl(22),a1:mkl(10),a2:mkl(10),l1:mkl(13),l2:mkl(13)};
+const hg=document.createElementNS(NS,"g"),ho=document.createElementNS(NS,"circle"),hm=document.createElementNS(NS,"circle");
+ho.setAttribute("r",13);ho.style.fill="var(--card)";hm.setAttribute("r",11);hm.style.fill="var(--ac)";hg.appendChild(ho);hg.appendChild(hm);PT.h={g:hg,o:ho,m:hm,z:0};
+const RD=[];for(let n=0;n<12;n++){const d=document.createElementNS(NS,"circle");d.style.fill="var(--mut)";d.style.opacity=".5";RG.appendChild(d);RD.push(d)}
+var ang=0,auto=true,drag=false,lastT=0,lx=0;
+function shade(e,z,prop){const q=Math.max(0,Math.min(1,(z+60)/120));e.style[prop]="color-mix(in srgb,var(--ac) "+Math.round(55+45*q)+"%,var(--bg))"}
+function frame(now){
+ const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;
+ if(auto&&!drag)ang+=dt*.6;
+ const p=P[seq[i]],ph=((now-t0)/4000)%1,t=.5-.5*Math.cos(ph*2*Math.PI),l=p.l||["Ånd ind","Ånd ud"];
  $("br").textContent=ph<.5?l[0]:l[1];
- $("hd").setAttribute("cx",c[0]);$("hd").setAttribute("cy",c[1]);
- $("sp").setAttribute("d","M"+c[2]+" "+c[3]+" Q"+c[4]+" "+c[5]+" "+c[6]+" "+c[7]);
- $("a1").setAttribute("points",pts(c,[1,4,5]));$("a2").setAttribute("points",pts(c,[1,6,7]));
- $("l1").setAttribute("points",pts(c,[3,8,9]));$("l2").setAttribute("points",pts(c,[3,10,11]));
+ const c=p.A.map((v,j)=>v+(p.B[j]-v)*t);
+ let cx=0;for(let k=0;k<12;k++)cx+=p.A[2*k]+p.B[2*k];cx/=24;
+ const s=FV.indexOf(seq[i])>=0?0:9,co=Math.cos(ang),si=Math.sin(ang);
+ const R=(k,z)=>{const dx=c[2*k]-cx,zr=-dx*si+z*co;return{x:100+dx*co+z*si,y:c[2*k+1]+zr*.15,z:zr}};
+ const st=(o,a)=>{const q=a.map(u=>u.x.toFixed(1)+","+u.y.toFixed(1)).join(" ");o.o.setAttribute("points",q);o.m.setAttribute("points",q);o.z=(a[0].z+a[1].z+a[2].z)/3;shade(o.m,o.z,"stroke")};
+ st(PT.t,[R(1,0),R(2,0),R(3,0)]);
+ st(PT.a1,[R(1,s),R(4,s),R(5,s)]);st(PT.a2,[R(1,-s),R(6,-s),R(7,-s)]);
+ st(PT.l1,[R(3,s),R(8,s),R(9,s)]);st(PT.l2,[R(3,-s),R(10,-s),R(11,-s)]);
+ const h=R(0,0);[PT.h.o,PT.h.m].forEach(e=>{e.setAttribute("cx",h.x.toFixed(1));e.setAttribute("cy",h.y.toFixed(1))});PT.h.z=h.z+1;shade(PT.h.m,h.z,"fill");
+ Object.values(PT).sort((a,b)=>a.z-b.z).forEach(o=>FG.appendChild(o.g));
+ RD.forEach((d,n)=>{const f=n*Math.PI/6,X=78*Math.cos(f),Z=78*Math.sin(f),zr=-X*si+Z*co;d.setAttribute("cx",(100+X*co+Z*si).toFixed(1));d.setAttribute("cy",(178+zr*.15).toFixed(1));d.setAttribute("r",Math.max(1,2+zr/40).toFixed(1))});
  requestAnimationFrame(frame)}
-setInterval(()=>{if(!run)return;left--;if(left<=0){if(i<seq.length-1){show(i+1)}else{run=false;left=0;$("go").textContent="Start forfra";$("dn").textContent="Godt gået! Tag et par dybe åndedrag.";}}tick()},1000);
-$("go").onclick=()=>{if(left==0&&i==seq.length-1){show(0)}run=!run;$("go").textContent=run?"Pause":"Fortsæt";$("dn").textContent=""};
-$("pv").onclick=()=>show(i-1);$("nx").onclick=()=>show(i+1);
+const SV=$("sv");SV.style.touchAction="pan-y";SV.style.cursor="grab";
+SV.onpointerdown=e=>{drag=true;lx=e.clientX;try{SV.setPointerCapture(e.pointerId)}catch(_){}};
+SV.onpointermove=e=>{if(drag){ang+=(e.clientX-lx)*.012;lx=e.clientX}};
+SV.onpointerup=SV.onpointercancel=()=>{drag=false};
+$("rt").onclick=()=>{auto=!auto;$("rt").style.opacity=auto?1:.45};
+setInterval(()=>{if(!run)return;left--;if(left>0&&left<=3)beep(660,0,.12);if(left<=0){if(i<seq.length-1){beep(880,0,.18);beep(1175,.2,.3);show(i+1)}else{beep(523,0,.3);beep(659,.3,.3);beep(784,.6,.6);run=false;left=0;$("go").textContent="Start forfra";$("dn").textContent="Godt gået! Tag et par dybe åndedrag.";}}tick()},1000);
+$("go").onclick=()=>{ac();if(left==0&&i==seq.length-1){show(0)}run=!run;if(run)t0=performance.now()-(D-left)*1000;$("go").textContent=run?"Pause":"Fortsæt";$("dn").textContent=""};
+$("pv").onclick=()=>show(i-1);$("sd").onclick=()=>{snd=!snd;$("sd").textContent=snd?"🔔":"🔕";if(snd){ac();beep(660,0,.12)}};$("nx").onclick=()=>show(i+1);
 const DUR=[[5,[0,1,2,3,4,5]],[20,[4,0,6,1,8,9,5,7,2,3,10,11,12,13]],[30,[4,0,6,1,8,9,5,1,7,2,3,0,6,10,11,12,5,13]],[60,[4,5,4,0,6,1,8,9,5,1,7,2,3,6,1,8,9,5,7,2,3,10,11,12,5,13]]];
 const fm=x=>x<60?x+" sek.":Math.floor(x/60)+" min"+(x%60?" "+x%60+" sek.":"");
-DUR.forEach(([m],k)=>{const o=document.createElement("option");o.value=k;o.textContent="Program: "+(m==60?"1 time":m+" minutter");$("seg").appendChild(o)});
+DUR.forEach(([m],k)=>{const o=document.createElement("option");o.value=k;o.textContent="Program "+(m==60?"1 time":m+" min");$("seg").appendChild(o)});
 $("seg").onchange=()=>{const [m,q]=DUR[+$("seg").value];seq=q;D=Math.max(5,Math.round(m*60/q.length/5)*5);run=false;$("go").textContent="Start";$("sb").textContent=q.length+" stillinger · ca. "+fm(D)+" pr. stilling · følg animationens rytme";build();show(0);tab(1)};
 $("seg").onchange();requestAnimationFrame(frame);
-function tab(n){$("disc").hidden=n!=2;document.querySelectorAll(".pc").forEach(e=>e.hidden=n==2);$("seg").className=n==1?"on":"";$("t2").className=n==2?"on":""}
-$("seg").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+var mode=1;
+function tab(n){mode=n;$("rp").hidden=n!=3;$("disc").hidden=n!=2;document.querySelectorAll(".pc").forEach(e=>e.hidden=n==2);$("seg").className=n==1?"on":"";$("t2").className=n==2?"on":"";$("t3").className=n==3?"on":""}
+var reps=3;
+function tib(){seq=[14,15,16,17,18];D=reps*4;run=false;$("go").textContent="Start";$("sb").textContent="5 øvelser · "+reps+" gentagelser hver · i alt ca. "+fm(5*D);build();show(0);tab(3)}
+[3,5,7,9,11,13,15,17,19,21].forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent="Gentagelser: "+n+" pr. øvelse";$("rp").appendChild(o)});
+$("rp").onchange=()=>{reps=+$("rp").value;tib()};
+$("seg").onclick=()=>{if(mode!=1)$("seg").onchange()};$("t2").onclick=()=>tab(2);$("t3").onclick=tib;
 const H="aedca9ce4ee51df4942740ca9efc6042141389d7ec07b8650a1b75af06d215a1";
-async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function sj(a){function R(v,n){return(v>>>n)|(v<<(32-n))}var M=Math.pow,X=M(2,32),res="",i,j,w=[],L=a.length*8,h=[],k=[],pc=0,ic={};for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;h[pc]=(M(c,.5)*X)|0;k[pc++]=(M(c,1/3)*X)|0}}a+="\x80";while(a.length%64-56)a+="\x00";for(i=0;i<a.length;i++){j=a.charCodeAt(i);if(j>>8)return"";w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=(L/X)|0;w[w.length]=L;for(j=0;j<w.length;){var q=w.slice(j,j+=16),o=h;h=h.slice(0,8);for(i=0;i<64;i++){var a15=q[i-15],a2=q[i-2],A=h[0],E=h[4],t1=h[7]+(R(E,6)^R(E,11)^R(E,25))+((E&h[5])^((~E)&h[6]))+k[i]+(q[i]=i<16?q[i]:(q[i-16]+(R(a15,7)^R(a15,18)^(a15>>>3))+q[i-7]+(R(a2,17)^R(a2,19)^(a2>>>10)))|0),t2=(R(A,2)^R(A,13)^R(A,22))+((A&h[1])^(A&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+o[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=(b<16?"0":"")+b.toString(16)}return res}
+async function sha(s){try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}return sj(unescape(encodeURIComponent(s)))}
 function unlock(){$("gate").hidden=true;document.querySelector("main").hidden=false}
 try{if(sessionStorage.getItem("y")==="1")unlock()}catch(e){}
-async function chk(){try{if(await sha($("pw").value)===H){try{sessionStorage.setItem("y","1")}catch(e){}unlock()}else{$("er").textContent="Forkert adgangskode"}}catch(e){$("er").textContent="Browseren kan ikke kontrollere koden her."}}
+async function chk(){try{if(await sha($("pw").value.trim().toLowerCase())===H){try{sessionStorage.setItem("y","1")}catch(e){}unlock()}else{$("er").textContent="Forkert adgangskode"}}catch(e){$("er").textContent="Browseren kan ikke kontrollere koden her."}}
 $("ok").onclick=chk;$("pw").onkeydown=e=>{if(e.key==="Enter")chk()};
 </script></body></html>
